@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculation Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .results-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #555;
+            margin-top: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 8px;
+            margin: 5px 0;
+            background-color: #f8f9fa;
+            border-left: 3px solid #007bff;
+            padding-left: 15px;
+        }
+        .final-result {
+            background-color: #d4edda;
+            border-left-color: #28a745;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="results-container">
+        <h2>Python Script Result</h2>
+        
+        <h3>Original Values:</h3>
+        <ul>
+            <li>x: {{ original_x }}</li>
+            <li>y: {{ original_y }}</li>
+            <li>z: {{ original_z }}</li>
+        </ul>
+        
+        <h3>Calculation Steps:</h3>
+        <ul>
+            <li>1. Initial value of x: {{ step1 }}</li>
+            <li>2. After x += y: {{ step2 }}</li>
+            <li>3. After x -= z: {{ step3 }}</li>
+            <li>4. After x *= y: {{ step4 }}</li>
+            <li>5. After x %= z: {{ step5 }}</li>
+            <li>6. After x /= z: {{ step6 }}</li>
+        </ul>
+        
+        <div class="final-result">
+            Result: x + y + z is: {{ step6 }} + {{ original_y }} + {{ original_z }} = {{ final_result }}
+        </div>
+        
+        <a href="{% url 'math_form' %}" class="back-button">← Calculate Again</a>
+    </div>
+</body>
+</html>
